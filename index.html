@@ -153,116 +153,20 @@
 
   .controls-row {
     display: flex; align-items: center;
+    justify-content: flex-end;
     gap: 10px; margin-bottom: 12px;
   }
 
-  .commission-wrap {
-    display: flex; align-items: center; gap: 9px;
-    background: #060a0e;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 13px; flex: 1;
-    transition: border-color 0.3s, background 0.3s;
-  }
-  .commission-wrap.comm-off {
-    border-color: rgba(255,64,96,0.35);
-    background: rgba(255,64,96,0.04);
-  }
-
-  .comm-toggle {
-    position: relative; width: 38px; height: 22px; flex-shrink: 0;
-  }
-  .comm-toggle input { opacity: 0; width: 0; height: 0; }
-  .comm-slider {
-    position: absolute; inset: 0;
-    background: var(--border); border-radius: 22px; cursor: pointer;
-    transition: background 0.2s;
-  }
-  .comm-slider::before {
-    content: ''; position: absolute;
-    width: 16px; height: 16px; left: 3px; top: 3px;
-    background: #fff; border-radius: 50%; transition: transform 0.2s;
-  }
-  .comm-toggle input:checked + .comm-slider { background: var(--accent); }
-  .comm-toggle input:checked + .comm-slider::before { transform: translateX(16px); }
-
-  .comm-label {
-    font-family: 'Courier New', monospace;
-    font-size: 12px; color: var(--label); white-space: nowrap;
-    font-weight: 700;
-  }
-
   .reset-btn {
+    width: 100%;
     background: rgba(255,64,96,0.08);
     border: 1px solid rgba(255,64,96,0.25);
-    border-radius: 10px; padding: 9px 16px;
+    border-radius: 10px; padding: 10px 16px;
     color: var(--danger); font-family: 'Courier New', monospace;
-    font-size: 12px; letter-spacing: 1px;
+    font-size: 12px; letter-spacing: 1.5px;
     cursor: pointer; transition: all 0.2s; white-space: nowrap;
   }
   .reset-btn:hover { background: rgba(255,64,96,0.16); }
-
-  /* ── CONFIRM DIALOG ── */
-  .dialog-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.7);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 1000;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.2s;
-  }
-  .dialog-overlay.show { opacity: 1; pointer-events: all; }
-
-  .dialog {
-    background: #0d1318;
-    border: 1px solid rgba(255,64,96,0.4);
-    border-radius: 18px;
-    padding: 28px 24px 22px;
-    max-width: 320px;
-    width: 90%;
-    box-shadow: 0 0 60px rgba(255,64,96,0.15);
-    transform: translateY(10px);
-    transition: transform 0.2s;
-    text-align: center;
-  }
-  .dialog-overlay.show .dialog { transform: translateY(0); }
-
-  .dialog-icon { font-size: 36px; margin-bottom: 12px; }
-  .dialog-title {
-    font-family: 'Impact', 'Arial Narrow', 'Arial Black', sans-serif;
-    font-size: 20px; letter-spacing: 2px;
-    color: var(--danger); margin-bottom: 10px;
-  }
-  .dialog-msg {
-    font-family: -apple-system, Arial, sans-serif;
-    font-size: 14px; color: var(--text);
-    line-height: 1.5; margin-bottom: 22px;
-  }
-  .dialog-msg strong { color: #fff; font-weight: 700; }
-
-  .dialog-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-  .btn-cancel {
-    background: rgba(0,229,160,0.08);
-    border: 1px solid rgba(0,229,160,0.3);
-    border-radius: 10px; padding: 12px;
-    color: var(--accent);
-    font-family: 'Courier New', monospace;
-    font-size: 13px; font-weight: 700; letter-spacing: 1px;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .btn-cancel:hover { background: rgba(0,229,160,0.16); }
-
-  .btn-confirm {
-    background: rgba(255,64,96,0.1);
-    border: 1px solid rgba(255,64,96,0.4);
-    border-radius: 10px; padding: 12px;
-    color: var(--danger);
-    font-family: 'Courier New', monospace;
-    font-size: 13px; font-weight: 700; letter-spacing: 1px;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .btn-confirm:hover { background: rgba(255,64,96,0.22); }
 
   /* ── TOTAL BADGE ── */
   .total-badge {
@@ -517,14 +421,6 @@
   </div>
 
   <div class="controls-row">
-    <div class="commission-wrap" id="commWrap">
-      <span class="comm-label">Comisión $2</span>
-      <label class="comm-toggle">
-        <input type="checkbox" id="commToggle" checked>
-        <span class="comm-slider"></span>
-      </label>
-      <span class="comm-label" id="commStatus" style="color:var(--accent); font-weight:700">ON</span>
-    </div>
     <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
   </div>
 
@@ -547,22 +443,6 @@
   </div>
 
   <button class="copy-btn" id="copyBtn" style="display:none" onclick="copyResults()">⎘ &nbsp;Copiar al clipboard</button>
-</div>
-
-<!-- CONFIRM DIALOG -->
-<div class="dialog-overlay" id="dialogOverlay">
-  <div class="dialog">
-    <div class="dialog-icon">⚠️</div>
-    <div class="dialog-title">¿Desactivar comisión?</div>
-    <div class="dialog-msg">
-      La comisión de <strong>$2</strong> está incluida en el cálculo por defecto.<br><br>
-      ¿Estás seguro que quieres quitarla?
-    </div>
-    <div class="dialog-btns">
-      <button class="btn-cancel" onclick="cancelDialog()">No, mantener</button>
-      <button class="btn-confirm" onclick="confirmDialog()">Sí, quitar</button>
-    </div>
-  </div>
 </div>
 
 <div class="toast" id="toast">¡Copiado!</div>
@@ -589,82 +469,24 @@
   let customPctVal = null;
   let customPctRaw = '';
 
-  // ── FORMULA ─────────────────────────────────
-  // realPrice  = ask × 100            (1.37 → 137)
-  // capital    = realPrice × contracts (137 × 10 = 1,370)
-  // rawSell    = realPrice × (1 + pct/100) + 2   [TP]
-  //            = realPrice × (1 + pct/100) − 2   [SL]
-  // finalSell  = ceil(rawSell) [TP] / floor(rawSell) [SL]
-  // displaySell = finalSell / 100     (187 → 1.87)
-  // P&L        = (finalSell − realPrice) × contracts
-
   function fmt2(v) { return v.toFixed(2); }
   function fmtUSD(v) {
     const abs = Math.abs(v);
     return (v < 0 ? '−' : '+') + '$' + abs.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
   }
 
-  function computeLevel(askInput, contracts, pct, withComm) {
-    const realPrice  = Math.round(askInput * 100);   // 1.37 → 137
-    const capital    = realPrice * contracts;         // capital invertido
-    const comm       = withComm ? 2 : 0;
-    const isTP       = pct >= 0;
+  function computeLevel(askInput, contracts, pct) {
+    const realPrice  = Math.round(askInput * 100);
+    const capital    = realPrice * contracts;
 
-    // Step 1: multiply by percentage
     const rawSell     = realPrice * (1 + pct / 100);
-
-    // Step 2: standard round (>=.50 up, <.50 down), then add/subtract commission
-    const roundedSell = Math.round(rawSell);
-    const finalSell   = isTP ? roundedSell + comm : roundedSell - comm;
+    const finalSell   = Math.round(rawSell);
     const displaySell = finalSell / 100;
 
-    // P&L: diferencia de precio × contratos
-    const netPnL     = (finalSell - realPrice) * contracts;
+    const netPnL      = (finalSell - realPrice) * contracts;
     const totalReturn = capital + netPnL;
 
-    return { realPrice, capital, rawSell, roundedSell, finalSell, displaySell, netPnL, totalReturn, contracts, comm };
-  }
-
-  // ── COMMISSION DIALOG ───────────────────────
-  const commToggle    = document.getElementById('commToggle');
-  const commStatus    = document.getElementById('commStatus');
-  const commWrap      = document.getElementById('commWrap');
-  const dialogOverlay = document.getElementById('dialogOverlay');
-
-  commToggle.addEventListener('click', function(e) {
-    if (!this.checked) {
-      this.checked = true;  // revert visually — wait for confirmation
-      showDialog();
-      e.preventDefault();
-    } else {
-      applyCommStatus(true);
-    }
-  });
-
-  function showDialog()  { dialogOverlay.classList.add('show'); }
-
-  function cancelDialog() {
-    dialogOverlay.classList.remove('show');
-    commToggle.checked = true;
-    applyCommStatus(true);
-  }
-
-  function confirmDialog() {
-    dialogOverlay.classList.remove('show');
-    commToggle.checked = false;
-    applyCommStatus(false);
-  }
-
-  dialogOverlay.addEventListener('click', function(e) {
-    if (e.target === dialogOverlay) cancelDialog();
-  });
-
-  function applyCommStatus(on) {
-    commStatus.textContent      = on ? 'ON' : 'OFF';
-    commStatus.style.color      = on ? 'var(--accent)' : 'var(--danger)';
-    commStatus.style.fontWeight = on ? '700' : '400';
-    commWrap.classList.toggle('comm-off', !on);
-    renderResults();
+    return { realPrice, capital, rawSell, finalSell, displaySell, netPnL, totalReturn, contracts };
   }
 
   // ── INPUT WIRING ────────────────────────────
@@ -694,8 +516,6 @@
     askEl.value = '';
     contractsEl.value = '';
     document.getElementById('askReal').textContent = '';
-    commToggle.checked = true;
-    applyCommStatus(true);
     selectedPct = null; customPctVal = null; customPctRaw = '';
     renderResults();
   }
@@ -707,12 +527,9 @@
 
   function onCustomInput(e) {
     let v = e.target.value;
-    // Allow: optional leading minus, digits, one decimal point
     v = v.replace(/[^0-9.\-]/g, '');
-    // Minus only allowed at the start
     const isNeg = v.startsWith('-');
     let digits = v.replace(/-/g, '');
-    // Only one decimal point
     const parts = digits.split('.');
     if (parts.length > 2) digits = parts[0] + '.' + parts.slice(1).join('');
     v = (isNeg ? '-' : '') + digits;
@@ -740,7 +557,6 @@
   function renderResults() {
     const askInput  = parseFloat(askEl.value);
     const contracts = parseInt(contractsEl.value);
-    const withComm  = commToggle.checked;
 
     if (!askInput || !contracts || askInput <= 0 || contracts < 1) {
       document.getElementById('totalBadge').style.display = 'none';
@@ -751,7 +567,7 @@
     }
 
     const realPrice = Math.round(askInput * 100);
-    const capital   = realPrice * contracts;   // ej: 100 × 10 = 1,000
+    const capital   = realPrice * contracts;
 
     document.getElementById('totalBadge').style.display = 'flex';
     document.getElementById('totalVal').textContent =
@@ -760,7 +576,7 @@
       `${contracts} contrato${contracts>1?'s':''} · precio real $${realPrice}`;
 
     // SL row
-    const SL    = computeLevel(askInput, contracts, -10, withComm);
+    const SL    = computeLevel(askInput, contracts, -10);
     const slSel = selectedPct === -10;
     let html = `
       <div class="sl-row ${slSel ? 'selected' : ''}" onclick="toggleSelect(-10)">
@@ -773,10 +589,10 @@
           <div class="delta neg">${fmtUSD(SL.netPnL)}</div>
         </div>
       </div>`;
-    if (slSel) html += buildBreakdown(askInput, contracts, -10, SL, withComm, '#ff4060');
+    if (slSel) html += buildBreakdown(askInput, contracts, -10, SL, '#ff4060');
 
     PRESET_LEVELS.forEach(lvl => {
-      const R     = computeLevel(askInput, contracts, lvl.pct, withComm);
+      const R     = computeLevel(askInput, contracts, lvl.pct);
       const isSel = selectedPct === lvl.pct;
       html += `
         <div class="target-row ${lvl.cls} ${isSel ? 'selected' : ''}" onclick="toggleSelect(${lvl.pct})">
@@ -786,12 +602,12 @@
             <div class="delta pos">${fmtUSD(R.netPnL)}</div>
           </div>
         </div>`;
-      if (isSel) html += buildBreakdown(askInput, contracts, lvl.pct, R, withComm, COLOR_MAP[lvl.cls]);
+      if (isSel) html += buildBreakdown(askInput, contracts, lvl.pct, R, COLOR_MAP[lvl.cls]);
     });
 
     const customSel = selectedPct === 'custom';
     const customR   = (customPctVal !== null && customPctVal !== 0)
-      ? computeLevel(askInput, contracts, customPctVal, withComm) : null;
+      ? computeLevel(askInput, contracts, customPctVal) : null;
 
     html += `
       <div class="target-row tcustom ${customSel ? 'selected' : ''}"
@@ -813,7 +629,7 @@
       </div>`;
 
     if (customSel && customR) {
-      html += buildBreakdown(askInput, contracts, customPctVal, customR, withComm, COLOR_MAP['custom']);
+      html += buildBreakdown(askInput, contracts, customPctVal, customR, COLOR_MAP['custom']);
     }
 
     document.getElementById('results').innerHTML = html;
@@ -826,18 +642,12 @@
     }
   }
 
-  function buildBreakdown(askInput, contracts, pct, R, withComm, color) {
-    const isTP    = pct >= 0;
-    const comm    = withComm ? 2 : 0;
-    const commTxt = withComm
-      ? (isTP ? `+ $${comm} comisión` : `− $${comm} comisión`)
-      : '(sin comisión)';
-
+  function buildBreakdown(askInput, contracts, pct, R, color) {
+    const mult = (1 + pct / 100).toFixed(2);
     const formulaTxt =
 `Ask:        $${askInput} × 100 = $${R.realPrice}
-× %:        $${R.realPrice} × ${(1 + Math.abs(pct)/100).toFixed(2)} = $${R.rawSell.toFixed(2)}
-Redondeo:   → $${R.roundedSell}
-+ comisión: $${R.roundedSell} + $${R.comm} = $${R.finalSell}
+× %:        $${R.realPrice} × ${mult} = $${R.rawSell.toFixed(2)}
+Redondeo:   → $${R.finalSell}
 Bid venta:  $${R.finalSell} ÷ 100 = $${fmt2(R.displaySell)}`;
 
     return `
@@ -874,26 +684,24 @@ Bid venta:  $${R.finalSell} ÷ 100 = $${fmt2(R.displaySell)}`;
   function copyResults() {
     const askInput  = parseFloat(askEl.value);
     const contracts = parseInt(contractsEl.value);
-    const withComm  = commToggle.checked;
     if (!askInput || !contracts) return;
 
     const realPrice = Math.round(askInput * 100);
     const capital   = realPrice * contracts;
     let text = `📊 RECOVERY SNIPER · TARGETS\n`;
     text += `Ask: $${askInput} → precio real $${realPrice} | Contratos: ${contracts} | Capital: $${capital.toLocaleString('en-US')}\n`;
-    text += withComm ? `Comisión $2 incluida\n` : `Sin comisión\n`;
     text += `${'─'.repeat(44)}\n`;
 
-    const SL = computeLevel(askInput, contracts, -10, withComm);
+    const SL = computeLevel(askInput, contracts, -10);
     text += `🔴 SL  −10%   Vender a $${fmt2(SL.displaySell)}   (${fmtUSD(SL.netPnL)})\n`;
 
     PRESET_LEVELS.forEach(lvl => {
-      const R = computeLevel(askInput, contracts, lvl.pct, withComm);
+      const R = computeLevel(askInput, contracts, lvl.pct);
       text += `🟢 +${String(lvl.pct+'%').padEnd(5)}  Vender a $${fmt2(R.displaySell)}   (${fmtUSD(R.netPnL)})\n`;
     });
 
     if (customPctVal !== null && customPctVal !== 0) {
-      const R = computeLevel(askInput, contracts, customPctVal, withComm);
+      const R = computeLevel(askInput, contracts, customPctVal);
       text += `🟡 +${customPctVal}%   Vender a $${fmt2(R.displaySell)}   (${fmtUSD(R.netPnL)}) [custom]\n`;
     }
 
